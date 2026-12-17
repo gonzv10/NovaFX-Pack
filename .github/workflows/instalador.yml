@@ -7,6 +7,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release a la que adjuntar los archivos (ej. 1.1.0). Vacío = solo compilar.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -28,17 +33,36 @@ jobs:
           $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
           & $iscc "/DAppVersion=$version" installer\NovaFX-Setup.iss
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Get-ChildItem dist
 
-      - name: Guardar el .exe en esta ejecución
-        uses: actions/upload-artifact@v4
-        with:
-          name: NovaFX-Setup
-          path: dist/*.exe
+      - name: Armar NovaFX-Pack.zip (versión con .bat)
+        shell: pwsh
+        run: |
+          $version = (Get-Content plugins.json -Raw | ConvertFrom-Json).version
+          $carpeta = Join-Path $env:RUNNER_TEMP "NovaFX-Pack-$version"
+          New-Item -ItemType Directory -Path $carpeta -Force | Out-Null
+          Copy-Item -Recurse scripts, plugins.json, Instalar-NovaFX.bat, Desinstalar-NovaFX.bat, README.md, CREDITS.md, LICENSE -Destination $carpeta
+          Compress-Archive -Path $carpeta -DestinationPath "dist\NovaFX-Pack-$version.zip" -Force
 
-      - name: Adjuntar el .exe a la release publicada
-        if: github.event_name == 'release'
+      - name: Agregar el plugin NovaFX (última versión publicada)
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" (Get-ChildItem dist\*.exe).FullName --clobber --repo "${{ github.repository }}"
+        run: |
+          gh release download --repo gonzv10/novafx --pattern '*windows-x64.zip' --dir dist --clobber
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Guardar los archivos en esta ejecución
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaFX-archivos
+          path: dist/*
+
+      - name: Adjuntar todo a la release
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.tag != '')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          $archivos = (Get-ChildItem dist\*).FullName
+          gh release upload "$env:TAG" $archivos --clobber --repo "${{ github.repository }}"
