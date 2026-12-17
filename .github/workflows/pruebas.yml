@@ -1,0 +1,50 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '17 12 * * 1'   # cada lunes: revisa que los autores sigan publicando zips de Windows
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pruebas locales (PowerShell 5.1, el que trae Windows)
+        shell: powershell
+        run: .\tests\test-local.ps1
+
+      - name: Pruebas locales (PowerShell 7)
+        shell: pwsh
+        run: .\tests\test-local.ps1
+
+      - name: Analizador de PowerShell
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path .\scripts -Recurse -Severity Error,Warning `
+            -ExcludeRule PSAvoidUsingWriteHost,PSUseShouldProcessForStateChangingFunctions,PSUseSingularNouns,PSUseApprovedVerbs
+          $r | Format-Table -AutoSize
+          if ($r | Where-Object Severity -eq 'Error') { exit 1 }
+
+      - name: Simulación del instalador contra GitHub real
+        shell: powershell
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .\scripts\install.ps1 -Perfil completo -SinPreguntas -SoloSimular -ObsPath "$env:TEMP"
+
+      - name: Releases de todos los plugins
+        shell: pwsh
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: .\tests\check-releases.ps1
+
+  punta-a-punta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar, actualizar y desinstalar contra un GitHub falso
+        run: python3 tests/test-e2e.py
