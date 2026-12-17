@@ -24,6 +24,9 @@
 .PARAMETER SoloSimular
     Muestra qué descargaría e instalaría sin tocar nada.
 
+.PARAMETER PausaAlFinal
+    Espera un Enter antes de cerrar (lo usa el Centro NovaFX para que se alcance a leer el resumen).
+
 .EXAMPLE
     .\install.ps1 -Perfil esencial
 .EXAMPLE
@@ -37,6 +40,7 @@ param(
     [switch]$Forzar,
     [switch]$SinPreguntas,
     [switch]$SoloSimular,
+    [switch]$PausaAlFinal,
     [string]$ObsPath
 )
 
@@ -247,3 +251,4 @@ if ($errores -gt 0) {
 } elseif (-not $SoloSimular) {
     Write-Nova 'Listo. Abre OBS y busca los efectos nuevos en Filtros, Fuentes y Transiciones.' ok
 }
+if ($PausaAlFinal) { Read-Host '   Presiona Enter para cerrar' | Out-Null }

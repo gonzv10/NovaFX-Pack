@@ -158,6 +158,19 @@ def main():
         chequear(not os.path.exists(os.path.join(pdata, "obs-studio/plugins/waveform/data/locale/en-US.ini")),
                  "borra archivos viejos que la versión nueva ya no trae")
 
+        print("Estado para el Centro NovaFX")
+        cmd = [PWSH, "-NoProfile", "-File", os.path.join(RAIZ, "scripts", "estado.ps1"),
+               "-Plugins", "move,waveform,3d-effect"]
+        r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=60)
+        try:
+            estado = {e["id"]: e for e in json.loads(r.stdout)}
+        except ValueError:
+            print(r.stdout, r.stderr)
+            estado = {}
+        chequear(set(estado) == {"move", "waveform", "3d-effect"}, "estado.ps1 devuelve solo JSON con los pedidos")
+        chequear(estado.get("waveform", {}).get("version") == "v1.9.2", "estado.ps1 trae la última versión")
+        chequear(estado.get("3d-effect", {}).get("error") == "sin zip de Windows", "estado.ps1 avisa si no hay zip")
+
         print("Desinstalación")
         correr("uninstall.ps1", "-Todo", "-SinPreguntas", env=env)
         chequear(not os.path.exists(os.path.join(obs, "obs-plugins/64bit/move-transition.dll")), "quita Move")

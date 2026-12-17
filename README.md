@@ -9,6 +9,7 @@ Blur, bordes redondeados, glow, transiciones animadas, efectos retro, visualizad
 - **Se actualiza en un clic**: baja únicamente lo que tenga versión nueva.
 - **Se desinstala limpio**: quita solo lo que puso NovaFX y no toca nada más.
 - **Pensado para streamers verticales y horizontales**: TikTok, Twitch, Kick y YouTube.
+- **Menú NovaFX dentro de OBS**: el plugin propio del pack agrega el Centro NovaFX para ver tus plugins, buscar actualizaciones e instalarlas sin salir de OBS, más la fuente **Zonas seguras de TikTok**.
 
 ## Instalación
 
@@ -19,7 +20,7 @@ Blur, bordes redondeados, glow, transiciones animadas, efectos retro, visualizad
    - **Esencial**: lo justo para un directo limpio (blur, bordes redondeados, sombras, transiciones, visualizador de audio).
    - **Completo**: todo el pack menos el quitafondos con IA.
    - **Elegir uno por uno**.
-5. Abre OBS. Los efectos nuevos aparecen en **Filtros**, **Fuentes** y **Transiciones**.
+5. Abre OBS. Los efectos nuevos aparecen en **Filtros**, **Fuentes** y **Transiciones**, y arriba tendrás el menú **NovaFX**.
 
 Requisitos: Windows 10 u 11 de 64 bits y OBS Studio 30.0 o más nuevo.
 
@@ -27,6 +28,7 @@ Requisitos: Windows 10 u 11 de 64 bits y OBS Studio 30.0 o más nuevo.
 
 | Plugin | Qué hace | Esencial | Completo |
 |---|---|:---:|:---:|
+| [NovaFX](https://github.com/TU-USUARIO/novafx) | El plugin propio del pack: menú NovaFX en OBS, Centro NovaFX para instalar y actualizar, y la fuente Zonas seguras de TikTok. | ✅ | ✅ |
 | [Move](https://github.com/exeldro/obs-move-transition) | Anima posición, tamaño y filtros entre escenas. Uno de los plugins más populares de OBS. | ✅ | ✅ |
 | [Transition Table](https://github.com/exeldro/obs-transition-table) | Define qué transición usar al pasar de una escena específica a otra. |  | ✅ |
 | [Source Clone](https://github.com/exeldro/obs-source-clone) | Copia una fuente (juego, cámara) para usarla con filtros distintos, por ejemplo de fondo desenfocado. | ✅ | ✅ |
@@ -50,7 +52,7 @@ Background Removal no viene en ningún perfil porque pesa bastante y usa harto l
 
 ## Actualizar
 
-Vuelve a abrir `Instalar-NovaFX.bat` y elige **4) Actualizar lo que ya instalé**. Solo descarga lo que tenga versión nueva.
+Desde OBS: menú **NovaFX → Buscar actualizaciones**. O vuelve a abrir `Instalar-NovaFX.bat` y elige **4) Actualizar lo que ya instalé**. Solo descarga lo que tenga versión nueva.
 
 ## Desinstalar
 
@@ -79,6 +81,7 @@ Abre **`Desinstalar-NovaFX.bat`**. Solo quita lo que instaló NovaFX: los plugin
 
 | id | Plugin |
 |---|---|
+| `novafx` | NovaFX |
 | `move` | Move |
 | `transition-table` | Transition Table |
 | `source-clone` | Source Clone |
@@ -123,6 +126,10 @@ pwsh ./tests/check-releases.ps1 # revisa las releases reales (usa GITHUB_TOKEN)
 ```
 
 GitHub Actions corre todo en cada push y además cada lunes revisa que los autores sigan publicando sus descargas de Windows.
+
+## Antes de publicar
+
+El plugin NovaFX vive en su propio repositorio (`novafx`). Cambia `TU-USUARIO` por tu usuario de GitHub en `plugins.json` y en este README.
 
 ## Créditos y licencias
 

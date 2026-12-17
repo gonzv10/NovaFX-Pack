@@ -5,14 +5,49 @@
   "perfiles": {
     "esencial": {
       "descripcion": "Lo justo para un directo limpio y bonito: blur, bordes redondeados, sombras, transiciones suaves, clonar fuentes y un visualizador de audio.",
-      "plugins": ["move", "source-clone", "composite-blur", "advanced-masks", "stroke-glow-shadow", "shaderfilter", "waveform"]
+      "plugins": [
+        "novafx",
+        "move",
+        "source-clone",
+        "composite-blur",
+        "advanced-masks",
+        "stroke-glow-shadow",
+        "shaderfilter",
+        "waveform"
+      ]
     },
     "completo": {
       "descripcion": "Todo el pack, menos el quitafondos con IA (ese es pesado; agrégalo a mano si lo quieres).",
-      "plugins": ["move", "transition-table", "source-clone", "composite-blur", "advanced-masks", "stroke-glow-shadow", "shaderfilter", "3d-effect", "retro-effects", "gradient-source", "freeze-filter", "downstream-keyer", "scene-switcher", "source-record", "vertical-canvas", "waveform", "scale-to-sound"]
+      "plugins": [
+        "novafx",
+        "move",
+        "transition-table",
+        "source-clone",
+        "composite-blur",
+        "advanced-masks",
+        "stroke-glow-shadow",
+        "shaderfilter",
+        "3d-effect",
+        "retro-effects",
+        "gradient-source",
+        "freeze-filter",
+        "downstream-keyer",
+        "scene-switcher",
+        "source-record",
+        "vertical-canvas",
+        "waveform",
+        "scale-to-sound"
+      ]
     }
   },
   "plugins": [
+    {
+      "id": "novafx",
+      "nombre": "NovaFX",
+      "repo": "TU-USUARIO/novafx",
+      "categoria": "NovaFX",
+      "descripcion": "El plugin propio del pack: menú NovaFX en OBS, Centro NovaFX para instalar y actualizar, y la fuente Zonas seguras de TikTok."
+    },
     {
       "id": "move",
       "nombre": "Move",
