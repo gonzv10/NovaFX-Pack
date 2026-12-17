@@ -13,7 +13,10 @@ $filas = foreach ($p in $m.plugins) {
         $patron = if ($p.PSObject.Properties['asset']) { $p.asset } else { $null }
         $r = Get-NovaRelease -Repo $p.repo -Tag $tag
         $a = Select-NovaAsset -Release $r -Patron $patron
-        if (-not $a) { $problemas++ }
+        if (-not $a) {
+            $problemas++
+            Write-Host "  $($p.id) $($r.tag_name) publica: $((@($r.assets) | ForEach-Object { $_.name }) -join ' | ')" -ForegroundColor Yellow
+        }
         $archivo = if ($a) { $a.name } else { 'SIN ZIP DE WINDOWS' }
         [pscustomobject]@{ Plugin = $p.id; Version = $r.tag_name; Archivo = $archivo }
     } catch {
