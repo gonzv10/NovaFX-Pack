@@ -1,10 +1,14 @@
 # NovaFX Pack
 
-**Los mejores plugins gratis de OBS, instalados con un doble clic.**
+**Tu OBS a otro nivel, gratis y en un doble clic.**
 
-NovaFX Pack es una alternativa gratuita a los packs tipo StreamFX: en vez de un solo plugin cerrado, junta 18 plugins de código abierto hechos por la comunidad de OBS y los instala (y actualiza) por ti.
+Blur, bordes redondeados, glow, transiciones animadas, efectos retro, visualizador de audio y más: NovaFX Pack reúne 18 de los mejores plugins gratis de la comunidad de OBS y los deja instalados en un minuto. Sin buscar uno por uno, sin copiar archivos a mano y con actualizaciones en un clic.
 
-> NovaFX no copia ni redistribuye los plugins. El instalador descarga cada uno desde la **release oficial de su autor** en GitHub, así siempre recibes la versión original y el crédito queda donde corresponde.
+- **Un doble clic** y elige: perfil Esencial, Completo o plugin por plugin.
+- **Siempre original**: cada plugin se descarga directo desde la página de su autor.
+- **Se actualiza solo** cuando le pides: baja únicamente lo que tenga versión nueva.
+- **Se desinstala limpio**: quita solo lo que puso NovaFX y no toca nada más.
+- **Pensado para streamers verticales y horizontales**: TikTok, Twitch, Kick y YouTube.
 
 ## Instalación
 
@@ -126,4 +130,4 @@ Todo el mérito de los efectos es de sus autores. Mira [CREDITS.md](CREDITS.md) 
 
 Los scripts de NovaFX Pack usan la licencia [MIT](LICENSE). Cada plugin mantiene su propia licencia.
 
-NovaFX Pack es un proyecto independiente. No está afiliado a OBS Project, a StreamFX ni a los autores de los plugins.
+NovaFX Pack es un proyecto independiente y no está afiliado a OBS Project ni a los autores de los plugins.
