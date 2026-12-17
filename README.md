@@ -28,7 +28,7 @@ Requisitos: Windows 10 u 11 de 64 bits y OBS Studio 30.0 o más nuevo.
 
 | Plugin | Qué hace | Esencial | Completo |
 |---|---|:---:|:---:|
-| [NovaFX](https://github.com/TU-USUARIO/novafx) | El plugin propio del pack: menú NovaFX en OBS, Centro NovaFX para instalar y actualizar, y la fuente Zonas seguras de TikTok. | ✅ | ✅ |
+| [NovaFX](https://github.com/gonzv10/novafx) | El plugin propio del pack: menú NovaFX en OBS, Centro NovaFX para instalar y actualizar, y la fuente Zonas seguras de TikTok. | ✅ | ✅ |
 | [Move](https://github.com/exeldro/obs-move-transition) | Anima posición, tamaño y filtros entre escenas. Uno de los plugins más populares de OBS. | ✅ | ✅ |
 | [Transition Table](https://github.com/exeldro/obs-transition-table) | Define qué transición usar al pasar de una escena específica a otra. |  | ✅ |
 | [Source Clone](https://github.com/exeldro/obs-source-clone) | Copia una fuente (juego, cámara) para usarla con filtros distintos, por ejemplo de fondo desenfocado. | ✅ | ✅ |
@@ -126,10 +126,6 @@ pwsh ./tests/check-releases.ps1 # revisa las releases reales (usa GITHUB_TOKEN)
 ```
 
 GitHub Actions corre todo en cada push y además cada lunes revisa que los autores sigan publicando sus descargas de Windows.
-
-## Antes de publicar
-
-El plugin NovaFX vive en su propio repositorio (`novafx`). Cambia `TU-USUARIO` por tu usuario de GitHub en `plugins.json` y en este README.
 
 ## Créditos y licencias
 
