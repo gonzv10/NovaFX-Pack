@@ -2,7 +2,7 @@
 
 **Tu OBS a otro nivel, gratis y en un doble clic.**
 
-Blur, bordes redondeados, glow, transiciones animadas, efectos retro, visualizador de audio y más: NovaFX Pack reúne 18 de los mejores plugins gratis de la comunidad de OBS y los deja instalados en pocos minutos. Sin buscar uno por uno, sin copiar archivos a mano y con actualizaciones en un clic.
+Blur, bordes redondeados, glow, transiciones animadas, efectos retro, visualizador de audio y más: NovaFX Pack reúne 16 de los mejores plugins gratis de la comunidad de OBS y los deja instalados en pocos minutos. Sin buscar uno por uno, sin copiar archivos a mano y con actualizaciones en un clic.
 
 - **Un doble clic** y elige: perfil Esencial, Completo o plugin por plugin.
 - **Siempre original**: cada plugin se descarga directo desde la página de su autor.
@@ -38,8 +38,6 @@ Requisitos: Windows 10 u 11 de 64 bits y OBS Studio 30.0 o más nuevo.
 | [Shaderfilter](https://github.com/exeldro/obs-shaderfilter) | Decenas de efectos por shader: viñeta, aberración cromática, glitch, pixelado, color y más. | ✅ | ✅ |
 | [3D Effect](https://github.com/exeldro/obs-3d-effect) | Gira fuentes en 3D con perspectiva. |  | ✅ |
 | [Retro Effects](https://github.com/FiniteSingularity/obs-retro-effects) | Efectos retro: CRT, VHS, scanlines, dithering, NTSC y más. |  | ✅ |
-| [Gradient Source](https://github.com/exeldro/obs-gradient-source) | Fondos en degradado de varios colores, ideales para escenas minimalistas. |  | ✅ |
-| [Freeze Filter](https://github.com/exeldro/obs-freeze-filter) | Congela la imagen de una fuente, útil para repeticiones y transiciones. |  | ✅ |
 | [Downstream Keyer](https://github.com/exeldro/obs-downstream-keyer) | Capas fijas encima de todas las escenas (logo, alertas) sin repetirlas en cada una. |  | ✅ |
 | [Advanced Scene Switcher](https://github.com/WarmUpTill/SceneSwitcher) | Automatiza OBS: cambia de escena según el juego abierto, la hora, el audio y mucho más. |  | ✅ |
 | [Source Record](https://github.com/exeldro/obs-source-record) | Graba una fuente o escena por separado, por ejemplo solo el juego sin overlays. |  | ✅ |
@@ -91,8 +89,6 @@ Abre **`Desinstalar-NovaFX.bat`**. Solo quita lo que instaló NovaFX: los plugin
 | `shaderfilter` | Shaderfilter |
 | `3d-effect` | 3D Effect |
 | `retro-effects` | Retro Effects |
-| `gradient-source` | Gradient Source |
-| `freeze-filter` | Freeze Filter |
 | `downstream-keyer` | Downstream Keyer |
 | `scene-switcher` | Advanced Scene Switcher |
 | `source-record` | Source Record |

@@ -36,12 +36,26 @@ $casos = @(
         'obs-backgroundremoval-1.1.5-windows-x64-cuda.zip', 'obs-backgroundremoval-1.1.5-windows-x64.zip',
         'obs-backgroundremoval-1.1.5-windows-x64-Installer.exe');
        Esperado = 'obs-backgroundremoval-1.1.5-windows-x64.zip' },
+    @{ Nombre = 'source-clone (el nombre del plugin contiene "source")'; Assets = @(
+        'source-clone-0.2.3-macos-universal.pkg', 'source-clone-0.2.3-source.tar.xz', 'source-clone-0.2.3-windows-installer.exe',
+        'source-clone-0.2.3-windows-programdata.zip', 'source-clone-0.2.3-windows.zip', 'source-clone-0.2.3-x86_64-linux-gnu.deb');
+       Esperado = 'source-clone-0.2.3-windows.zip' },
+    @{ Nombre = 'source-record sin saber la versión de OBS'; Assets = @(
+        'source-record-0.5.0-windows-installer.exe', 'source-record-0.5.0-windows-OBS33.zip', 'source-record-0.5.0-windows.zip');
+       Esperado = 'source-record-0.5.0-windows.zip' },
+    @{ Nombre = 'source-record con OBS 33'; Obs = 33; Assets = @(
+        'source-record-0.5.0-windows-installer.exe', 'source-record-0.5.0-windows-OBS33.zip', 'source-record-0.5.0-windows.zip');
+       Esperado = 'source-record-0.5.0-windows-OBS33.zip' },
+    @{ Nombre = 'source-record con OBS 31 (no usa el de OBS 33)'; Obs = 31; Assets = @(
+        'source-record-0.5.0-windows-OBS33.zip', 'source-record-0.5.0-windows.zip');
+       Esperado = 'source-record-0.5.0-windows.zip' },
     @{ Nombre = 'sin zip de Windows'; Assets = @('plugin-1.0-macos.pkg', 'plugin-1.0-windows-x64-Installer.exe', 'plugin-darwin.zip');
        Esperado = $null }
 )
 foreach ($c in $casos) {
     $release = [pscustomobject]@{ assets = @($c.Assets | ForEach-Object { [pscustomobject]@{ name = $_; size = 1 } }) }
-    $a = Select-NovaAsset -Release $release
+    $obs = if ($c.ContainsKey('Obs')) { $c.Obs } else { 0 }
+    $a = Select-NovaAsset -Release $release -ObsMayor $obs
     $real = if ($a) { $a.name } else { $null }
     Assert-Igual $c.Esperado $real $c.Nombre
 }
