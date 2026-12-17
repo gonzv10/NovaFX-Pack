@@ -13,14 +13,16 @@ Blur, bordes redondeados, glow, transiciones animadas, efectos retro, visualizad
 
 ## Instalación
 
-1. Descarga este repositorio: botón verde **Code → Download ZIP**, y descomprímelo.
+1. Ve a **[Releases](https://github.com/gonzv10/NovaFX-Pack/releases/latest)** y descarga **`NovaFX-Setup-….exe`**.
 2. Cierra OBS.
-3. Haz doble clic en **`Instalar-NovaFX.bat`** y acepta el permiso de administrador.
+3. Abre el `.exe`. Si Windows muestra "Windows protegió su PC", toca *Más información → Ejecutar de todas formas* (el instalador no está firmado con un certificado de pago).
 4. Elige un perfil:
    - **Esencial**: lo justo para un directo limpio (blur, bordes redondeados, sombras, transiciones, visualizador de audio).
    - **Completo**: todo el pack menos el quitafondos con IA.
    - **Elegir uno por uno**.
-5. Abre OBS. Los efectos nuevos aparecen en **Filtros**, **Fuentes** y **Transiciones**, y arriba tendrás el menú **NovaFX**.
+5. Se abre una ventana que muestra cómo se descarga cada plugin. Al terminar, abre OBS: los efectos nuevos aparecen en **Filtros**, **Fuentes** y **Transiciones**, y arriba tendrás el menú **NovaFX**.
+
+¿Prefieres no usar el .exe? Descarga el repositorio (**Code → Download ZIP**) y abre `Instalar-NovaFX.bat`: hace lo mismo.
 
 Requisitos: Windows 10 u 11 de 64 bits y OBS Studio 30.0 o más nuevo.
 
@@ -50,11 +52,11 @@ Background Removal no viene en ningún perfil porque pesa bastante y usa harto l
 
 ## Actualizar
 
-Desde OBS: menú **NovaFX → Buscar actualizaciones**. O vuelve a abrir `Instalar-NovaFX.bat` y elige **4) Actualizar lo que ya instalé**. Solo descarga lo que tenga versión nueva.
+Desde OBS: menú **NovaFX → Buscar actualizaciones**. O en el menú Inicio: **Actualizar plugins de NovaFX**. Solo descarga lo que tenga versión nueva.
 
 ## Desinstalar
 
-Abre **`Desinstalar-NovaFX.bat`**. Solo quita lo que instaló NovaFX: los plugins que pusiste tú a mano no se tocan.
+Desde **Configuración → Aplicaciones**, desinstala **NovaFX Pack** (o abre `Desinstalar-NovaFX.bat`). Solo quita lo que instaló NovaFX: los plugins que pusiste tú a mano no se tocan.
 
 ## Uso por línea de comandos
 
@@ -100,6 +102,8 @@ Abre **`Desinstalar-NovaFX.bat`**. Solo quita lo que instaló NovaFX: los plugin
 ## Preguntas frecuentes
 
 **Windows dice "Windows protegió su PC".** Pasa con cualquier `.bat` descargado de internet. Toca *Más información → Ejecutar de todas formas*. Todo el código está a la vista en la carpeta `scripts`.
+
+**Algo falló al instalar.** El instalador guarda todo en `C:\ProgramData\NovaFX\instalador.log`. Abre un [issue](https://github.com/gonzv10/NovaFX-Pack/issues) y adjúntalo.
 
 **OBS dice que un plugin está duplicado.** Ese plugin ya estaba instalado antes por otro método (por ejemplo, con su instalador `.exe`). Desinstala la copia vieja desde *Agregar o quitar programas* o borra su `.dll` de `C:\Program Files\obs-studio\obs-plugins\64bit`.
 

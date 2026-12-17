@@ -52,6 +52,15 @@ RELEASES = {
             "data/locale/en-US.ini",
         ]),
     }),
+    "FiniteSingularity/obs-advanced-masks": ("v1.6.1", {
+        "obs-advanced-masks-1.6.1-windows-legacy-x64.zip": hacer_zip(["obs-plugins/64bit/legacy.dll"]),
+        "obs-advanced-masks-1.6.1-windows-x64.zip": hacer_zip([
+            "obs-advanced-masks/obs-advanced-masks.dll",
+            "obs-advanced-masks/obs-advanced-masks.pdb",
+            "obs-advanced-masks/data/manifest.json",
+            "obs-advanced-masks/data/shaders/mask.effect",
+        ]),
+    }),
     "exeldro/obs-3d-effect": ("0.1.5", {
         "3d-effect-0.1.5-windows-x64-Installer.exe": b"exe",
     }),
@@ -126,7 +135,7 @@ def main():
 
     try:
         print("Instalación")
-        out = correr("install.ps1", "-Plugins", "move,composite-blur,waveform,3d-effect",
+        out = correr("install.ps1", "-Plugins", "move,composite-blur,waveform,3d-effect,advanced-masks",
                      "-SinPreguntas", "-ObsPath", obs, env=env)
         chequear(os.path.isfile(os.path.join(obs, "obs-plugins/64bit/move-transition.dll")),
                  "Move (zip clásico) queda en obs-plugins/64bit")
@@ -138,9 +147,14 @@ def main():
                  "no instala la versión legacy")
         chequear(os.path.isfile(os.path.join(pdata, "obs-studio/plugins/waveform/bin/64bit/waveform.dll")),
                  "Waveform (zip sin carpeta raíz) usa el id como carpeta")
+        chequear(os.path.isfile(os.path.join(pdata, "obs-studio/plugins/obs-advanced-masks/bin/64bit/obs-advanced-masks.dll")),
+                 "Advanced Masks (formato OBS 32+) queda convertido a bin/64bit")
+        chequear(os.path.isfile(os.path.join(pdata, "obs-studio/plugins/obs-advanced-masks/data/manifest.json")),
+                 "Advanced Masks copia data/manifest.json")
+        chequear(os.path.isfile(os.path.join(pdata, "NovaFX/instalador.log")), "deja un registro en NovaFX/instalador.log")
         chequear("Sin zip de Windows" in out, "3D Effect sin zip se informa y no rompe el resto")
         registro = json.load(open(os.path.join(pdata, "NovaFX/instalado.json"), encoding="utf-8-sig"))
-        chequear(sorted(registro) == ["composite-blur", "move", "waveform"], "registro con los 3 instalados")
+        chequear(sorted(registro) == ["advanced-masks", "composite-blur", "move", "waveform"], "registro con los 4 instalados")
 
         print("Segunda pasada (ya al día)")
         out = correr("install.ps1", "-Plugins", "move,composite-blur,waveform",
@@ -177,6 +191,7 @@ def main():
         chequear(not os.path.exists(os.path.join(obs, "data/obs-plugins/move-transition")), "quita la carpeta de datos de Move")
         chequear(not os.path.exists(os.path.join(pdata, "obs-studio/plugins/obs-composite-blur")), "quita la carpeta de Composite Blur")
         chequear(not os.path.exists(os.path.join(pdata, "obs-studio/plugins/waveform")), "quita la carpeta de Waveform")
+        chequear(not os.path.exists(os.path.join(pdata, "obs-studio/plugins/obs-advanced-masks")), "quita la carpeta de Advanced Masks")
         chequear(os.path.isfile(ajeno), "no toca plugins que no instaló NovaFX")
         chequear(os.path.isdir(os.path.join(obs, "obs-plugins/64bit")) and os.path.isdir(os.path.join(obs, "data/obs-plugins")),
                  "no borra las carpetas propias de OBS")

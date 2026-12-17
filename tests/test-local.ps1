@@ -36,6 +36,13 @@ $casos = @(
         'obs-backgroundremoval-1.1.5-windows-x64-cuda.zip', 'obs-backgroundremoval-1.1.5-windows-x64.zip',
         'obs-backgroundremoval-1.1.5-windows-x64-Installer.exe');
        Esperado = 'obs-backgroundremoval-1.1.5-windows-x64.zip' },
+    @{ Nombre = 'composite-blur con OBS 33 (no usa legacy)'; Obs = 33; Assets = @(
+        'obs-composite-blur-1.6.1-windows-legacy-x64.zip', 'obs-composite-blur-1.6.1-windows-x64.zip');
+       Esperado = 'obs-composite-blur-1.6.1-windows-x64.zip' },
+    @{ Nombre = 'composite-blur con OBS 31 (usa legacy)'; Obs = 31; Assets = @(
+        'obs-composite-blur-1.6.1-windows-legacy-x64.zip', 'obs-composite-blur-1.6.1-windows-x64.zip',
+        'obs-composite-blur-1.6.1-windows-portable-legacy-x64.zip');
+       Esperado = 'obs-composite-blur-1.6.1-windows-legacy-x64.zip' },
     @{ Nombre = 'source-clone (el nombre del plugin contiene "source")'; Assets = @(
         'source-clone-0.2.3-macos-universal.pkg', 'source-clone-0.2.3-source.tar.xz', 'source-clone-0.2.3-windows-installer.exe',
         'source-clone-0.2.3-windows-programdata.zip', 'source-clone-0.2.3-windows.zip', 'source-clone-0.2.3-x86_64-linux-gnu.deb');
@@ -91,6 +98,13 @@ try {
     New-Arbol $d @('release/RelWithDebInfo/obs-plugins/64bit/x.dll', 'release/RelWithDebInfo/data/obs-plugins/x/a.ini')
     $l = Get-NovaPluginLayout -Carpeta $d -IdPorDefecto 'x'
     Assert-Igual 'clasico' $l.Tipo 'zip clásico dentro de subcarpetas'
+
+    $f = Join-Path $tmp 'plana'
+    New-Arbol $f @('obs-composite-blur/obs-composite-blur.dll', 'obs-composite-blur/obs-composite-blur.pdb',
+        'obs-composite-blur/data/manifest.json', 'obs-composite-blur/data/shaders/box_1d.effect')
+    $l = Get-NovaPluginLayout -Carpeta $f -IdPorDefecto 'composite-blur'
+    Assert-Igual 'plana' $l.Tipo 'zip OBS 32+ (dll suelto + data/manifest.json)'
+    Assert-Igual 'obs-composite-blur' $l.Nombre 'formato plano usa el nombre de la carpeta'
 
     $e = Join-Path $tmp 'vacio'
     New-Arbol $e @('readme.txt')

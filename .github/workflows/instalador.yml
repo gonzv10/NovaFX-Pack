@@ -1,0 +1,44 @@
+name: Instalador .exe
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Compilar NovaFX-Setup.exe
+        shell: pwsh
+        run: |
+          $version = (Get-Content plugins.json -Raw | ConvertFrom-Json).version
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          & $iscc "/DAppVersion=$version" installer\NovaFX-Setup.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem dist
+
+      - name: Guardar el .exe en esta ejecución
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaFX-Setup
+          path: dist/*.exe
+
+      - name: Adjuntar el .exe a la release publicada
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" (Get-ChildItem dist\*.exe).FullName --clobber --repo "${{ github.repository }}"
