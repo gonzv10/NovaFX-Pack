@@ -9,18 +9,15 @@ Blur, bordes redondeados, glow, transiciones animadas, efectos retro, visualizad
 - **Se actualiza en un clic**: baja únicamente lo que tenga versión nueva.
 - **Se desinstala limpio**: quita solo lo que puso NovaFX y no toca nada más.
 - **Pensado para streamers verticales y horizontales**: TikTok, Twitch, Kick y YouTube.
-- **Menú NovaFX dentro de OBS**: el plugin propio del pack agrega el Centro NovaFX para ver tus plugins, buscar actualizaciones e instalarlas sin salir de OBS, más la fuente **Zonas seguras de TikTok**.
+- **Menú NovaFX dentro de OBS**: tus plugins en tarjetas (qué hace cada uno y dónde está), aviso de versiones nuevas y la fuente **Zonas seguras de TikTok** con plantillas por celular.
 
 ## Instalación
 
 1. Ve a **[Releases](https://github.com/gonzv10/NovaFX-Pack/releases/latest)** y descarga **`NovaFX-Setup-….exe`**.
 2. Cierra OBS.
 3. Abre el `.exe`. Si Windows muestra "Windows protegió su PC", toca *Más información → Ejecutar de todas formas* (el instalador no está firmado con un certificado de pago).
-4. Elige un perfil:
-   - **Esencial**: lo justo para un directo limpio (blur, bordes redondeados, sombras, transiciones, visualizador de audio).
-   - **Completo**: todo el pack menos el quitafondos con IA.
-   - **Elegir uno por uno**.
-5. Se abre una ventana que muestra cómo se descarga cada plugin. Al terminar, abre OBS: los efectos nuevos aparecen en **Filtros**, **Fuentes** y **Transiciones**, y arriba tendrás el menú **NovaFX**.
+4. Presiona **Siguiente** e **Instalar**. El instalador descarga e instala todos los plugins del pack mostrando el avance en su propia ventana (necesitas internet).
+5. Abre OBS: los efectos nuevos aparecen en **Filtros**, **Fuentes** y **Transiciones**, y arriba tendrás el menú **NovaFX** → **Mis plugins**, con cada plugin, para qué sirve y dónde encontrarlo.
 
 ¿Prefieres no usar el .exe? Descarga el repositorio (**Code → Download ZIP**) y abre `Instalar-NovaFX.bat`: hace lo mismo.
 
@@ -52,7 +49,7 @@ Background Removal no viene en ningún perfil porque pesa bastante y usa harto l
 
 ## Actualizar
 
-Desde OBS: menú **NovaFX → Buscar actualizaciones**. O en el menú Inicio: **Actualizar plugins de NovaFX**. Solo descarga lo que tenga versión nueva.
+Desde OBS: menú **NovaFX → Buscar actualizaciones**. Si hay versiones nuevas, descarga e instala el `.exe` más reciente: solo baja lo que cambió. Solo descarga lo que tenga versión nueva.
 
 ## Desinstalar
 

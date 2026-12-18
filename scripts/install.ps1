@@ -24,6 +24,10 @@
 .PARAMETER SoloSimular
     Muestra qué descargaría e instalaría sin tocar nada.
 
+.PARAMETER ArchivoProgreso
+    Archivo donde se va anotando el avance (lo lee el instalador .exe para mostrar su barra de progreso).
+    Con este parámetro el script no pregunta nada.
+
 .PARAMETER PausaAlFinal
     Espera un Enter antes de cerrar (lo usa el Centro NovaFX para que se alcance a leer el resumen).
 
@@ -41,6 +45,7 @@ param(
     [switch]$SinPreguntas,
     [switch]$SoloSimular,
     [switch]$PausaAlFinal,
+    [string]$ArchivoProgreso,
     [string]$ObsPath
 )
 
@@ -49,6 +54,16 @@ $ProgressPreference = 'SilentlyContinue'   # Invoke-WebRequest es muchísimo má
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12 } catch { }
 
 . (Join-Path $PSScriptRoot 'NovaFX.Common.ps1')
+
+function Write-Progreso([string]$Linea) {
+    if (-not $ArchivoProgreso) { return }
+    try { Add-Content -LiteralPath $ArchivoProgreso -Value $Linea -Encoding ASCII } catch { }
+}
+if ($ArchivoProgreso) {
+    $SinPreguntas = $true
+    # Cualquier error grave termina el instalador avisándole al .exe.
+    trap { Write-Progreso ("FALLO " + ($_.Exception.Message -replace '[\r\n]+', ' ')); break }
+}
 $raizRepo = Split-Path -Parent $PSScriptRoot
 $manifest = Get-NovaManifest -Ruta (Join-Path $raizRepo 'plugins.json')
 
@@ -160,7 +175,9 @@ if (-not $SinPreguntas -and -not $SoloSimular) {
     $ok = Read-Host '   ¿Continuar? (S/n)'
     if ($ok -match '^[nN]') { return }
 }
-if (-not $SoloSimular) { Wait-NovaObsCerrado }
+if (-not $SoloSimular) { Wait-NovaObsCerrado -SinVentana:([bool]$ArchivoProgreso) }
+Write-Progreso "TOTAL $($seleccion.Count)"
+$indice = 0
 
 # --- Instalación -------------------------------------------------------------------------------
 $temporal = Join-Path ([IO.Path]::GetTempPath()) ("NovaFX-" + [guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -170,6 +187,8 @@ $resultados = New-Object System.Collections.Generic.List[object]
 try {
     foreach ($id in $seleccion) {
         $plugin = $porId[$id]
+        $indice++
+        Write-Progreso "PLUGIN $indice $($plugin.nombre)"
         Write-Host ''
         Write-Nova "$($plugin.nombre)  ($($plugin.repo))" titulo
         try {
@@ -271,6 +290,9 @@ try {
 } finally {
     Remove-Item -LiteralPath $temporal -Recurse -Force -ErrorAction SilentlyContinue
 }
+
+$conError = @($resultados | Where-Object { $_.Estado -eq 'Error' } | ForEach-Object { $_.Plugin })
+Write-Progreso ("FIN " + $conError.Count + " " + ($conError -join ', '))
 
 Write-Host ''
 Write-Nova 'Resumen' titulo

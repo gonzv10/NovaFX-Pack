@@ -156,6 +156,14 @@ def main():
         registro = json.load(open(os.path.join(pdata, "NovaFX/instalado.json"), encoding="utf-8-sig"))
         chequear(sorted(registro) == ["advanced-masks", "composite-blur", "move", "waveform"], "registro con los 4 instalados")
 
+        print("Avance para el instalador .exe")
+        prog = os.path.join(tmp, "progreso.txt")
+        correr("install.ps1", "-Plugins", "move,waveform", "-Forzar", "-ObsPath", obs, "-ArchivoProgreso", prog, env=env)
+        lineas = open(prog, encoding="ascii").read().split("\n")
+        chequear(lineas[0] == "TOTAL 2", "anota el total de plugins")
+        chequear("PLUGIN 1 Move" in lineas and "PLUGIN 2 Waveform" in lineas, "anota cada plugin")
+        chequear(any(l.startswith("FIN 0") for l in lineas), "anota el final sin errores")
+
         print("Segunda pasada (ya al día)")
         out = correr("install.ps1", "-Plugins", "move,composite-blur,waveform",
                      "-SinPreguntas", "-ObsPath", obs, env=env)

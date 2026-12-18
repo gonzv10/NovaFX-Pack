@@ -59,7 +59,7 @@ if (-not $SinPreguntas) {
     $ok = Read-Host ("   Se quitarán: {0}. ¿Seguro? (s/N)" -f ($seleccion -join ', '))
     if ($ok -notmatch '^[sS]') { return }
 }
-Wait-NovaObsCerrado
+Wait-NovaObsCerrado -SinVentana:$SinPreguntas
 
 $rutasObs = @(Get-NovaObsPath) + @($registro.Values | ForEach-Object { if ($_.PSObject.Properties['obs']) { $_.obs } })
 
