@@ -209,8 +209,8 @@ try {
                 $resultados.Add([pscustomobject]@{ Plugin = $plugin.nombre; Version = $version; Estado = 'Sin zip de Windows' })
                 continue
             }
-            $mb = [Math]::Round($asset.size / 1MB, 1)
-            Write-Nova "Versión $version - $($asset.name) ($mb MB)" info
+            $tamano = if ($asset.size -gt 0) { " ($([Math]::Round($asset.size / 1MB, 1)) MB)" } else { '' }
+            Write-Nova "Versión $version - $($asset.name)$tamano" info
 
             if ($SoloSimular) {
                 $resultados.Add([pscustomobject]@{ Plugin = $plugin.nombre; Version = $version; Estado = "Simulado: $($asset.name)" })

@@ -68,12 +68,50 @@ RELEASES = {
 
 
 class Falso(http.server.BaseHTTPRequestHandler):
+    # True imita una conexión que ya gastó sus 60 consultas por hora a la API de GitHub.
+    API_BLOQUEADA = False
+    WEB_CAIDA = False
+
     def log_message(self, *a):
         pass
+
+    def responder(self, codigo, cuerpo=b"", tipo="text/html", extra=None):
+        self.send_response(codigo)
+        self.send_header("Content-Type", tipo)
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
+    def web(self, partes):
+        """Páginas normales de GitHub: /OWNER/REPO/releases/(latest|tag/X|expanded_assets/X)."""
+        if Falso.WEB_CAIDA:
+            return self.responder(500, b"caida")
+        repo = "/".join(partes[0:2])
+        if repo not in RELEASES:
+            return self.responder(404, b"no existe")
+        tag, assets = RELEASES[repo]
+        accion = partes[3] if len(partes) > 3 else ""
+        if accion == "latest":
+            return self.responder(302, b"", extra={"Location": "/%s/releases/tag/%s" % (repo, tag)})
+        if accion == "tag":
+            return self.responder(200, b"<html>release %s</html>" % tag.encode())
+        if accion == "expanded_assets":
+            enlaces = "".join('<a href="/%s/releases/download/%s/%s" rel="nofollow">%s</a>' % (repo, tag, n, n)
+                              for n in assets)
+            enlaces += '<a href="/%s/archive/refs/tags/%s.zip">Source code</a>' % (repo, tag)
+            return self.responder(200, enlaces.encode())
+        if accion == "download":
+            return self.responder(200, assets[partes[5]], "application/octet-stream")
+        return self.responder(404, b"")
 
     def do_GET(self):
         base = "http://127.0.0.1:%d" % self.server.server_port
         partes = self.path.strip("/").split("/")
+        if len(partes) > 2 and partes[2] == "releases" and partes[0] != "repos" and partes[0] != "dl":
+            return self.web(partes)
+        if partes[0] == "repos" and Falso.API_BLOQUEADA:
+            return self.responder(403, b'{"message":"API rate limit exceeded"}', "application/json")
         if partes[0] == "repos" and partes[-1] == "latest":
             repo = "/".join(partes[1:3])
             if repo not in RELEASES:
@@ -124,8 +162,11 @@ def main():
     ajeno = os.path.join(obs, "obs-plugins/64bit/plugin-del-usuario.dll")
     open(ajeno, "w").write("mio")
 
-    env = dict(os.environ, NOVAFX_API_BASE="http://127.0.0.1:%d" % srv.server_port,
-               ProgramData=pdata, NO_COLOR="1")
+    base = "http://127.0.0.1:%d" % srv.server_port
+    env = dict(os.environ, NOVAFX_API_BASE=base, NOVAFX_WEB_BASE=base, ProgramData=pdata, NO_COLOR="1")
+    env.pop("GITHUB_TOKEN", None)
+    # Como le pasó a un usuario real: la API ya no responde (límite de 60 por hora).
+    Falso.API_BLOQUEADA = True
     fallos = []
 
     def chequear(cond, nombre):
@@ -134,7 +175,7 @@ def main():
             fallos.append(nombre)
 
     try:
-        print("Instalación")
+        print("Instalación (con la API de GitHub bloqueada)")
         out = correr("install.ps1", "-Plugins", "move,composite-blur,waveform,3d-effect,advanced-masks",
                      "-SinPreguntas", "-ObsPath", obs, env=env)
         chequear(os.path.isfile(os.path.join(obs, "obs-plugins/64bit/move-transition.dll")),
@@ -179,6 +220,14 @@ def main():
         chequear(registro["waveform"]["version"] == "v1.9.2", "actualiza Waveform a la versión nueva")
         chequear(not os.path.exists(os.path.join(pdata, "obs-studio/plugins/waveform/data/locale/en-US.ini")),
                  "borra archivos viejos que la versión nueva ya no trae")
+
+        print("Respaldo: si las páginas web fallan, usa la API")
+        Falso.WEB_CAIDA = True
+        Falso.API_BLOQUEADA = False
+        out = correr("install.ps1", "-Plugins", "move", "-Forzar", "-SinPreguntas", "-ObsPath", obs, env=env)
+        chequear("Instalado" in out, "instala usando la API cuando la web no responde")
+        Falso.WEB_CAIDA = False
+        Falso.API_BLOQUEADA = True
 
         print("Estado para el Centro NovaFX")
         cmd = [PWSH, "-NoProfile", "-File", os.path.join(RAIZ, "scripts", "estado.ps1"),
