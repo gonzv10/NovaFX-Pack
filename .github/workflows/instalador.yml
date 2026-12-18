@@ -64,5 +64,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
+          # Quita zips del plugin NovaFX de otra versión que hayan quedado de una ejecución anterior.
+          $nuevos = (Get-ChildItem dist\*).Name
+          $viejos = gh release view "$env:TAG" --repo "${{ github.repository }}" --json assets --jq '.assets[].name'
+          foreach ($v in $viejos) {
+            if ($v -like 'novafx-*-windows-x64.zip' -and $nuevos -notcontains $v) {
+              gh release delete-asset "$env:TAG" $v --yes --repo "${{ github.repository }}"
+            }
+          }
           $archivos = (Get-ChildItem dist\*).FullName
           gh release upload "$env:TAG" $archivos --clobber --repo "${{ github.repository }}"
