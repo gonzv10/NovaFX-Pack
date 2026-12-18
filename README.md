@@ -49,7 +49,7 @@ Background Removal no viene en ningún perfil porque pesa bastante y usa harto l
 
 ## Actualizar
 
-Desde OBS: menú **NovaFX → Buscar actualizaciones**. Si hay versiones nuevas, descarga e instala el `.exe` más reciente: solo baja lo que cambió. Solo descarga lo que tenga versión nueva.
+Desde OBS: menú **NovaFX → Buscar actualizaciones**. Si hay versiones nuevas, descarga e instala el `.exe` más reciente: solo baja lo que cambió.
 
 ## Desinstalar
 
