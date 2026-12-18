@@ -157,8 +157,8 @@ begin
       MsgBox('No se pudieron instalar los plugins:' + #13#10 + Fallo + #13#10#13#10 +
              'Hay más detalles en C:\ProgramData\NovaFX\instalador.log', mbError, MB_OK)
     else if Fin = '' then
-      MsgBox('La instalación de los plugins está tardando demasiado. Revisa tu conexión y vuelve a abrir el instalador.' +
-             #13#10 + 'Detalles en C:\ProgramData\NovaFX\instalador.log', mbError, MB_OK)
+      MsgBox('La instalación de los plugins está tardando demasiado. Revisa tu conexión y vuelve a abrir el instalador.' + #13#10 +
+             'Detalles en C:\ProgramData\NovaFX\instalador.log', mbError, MB_OK)
     else if Copy(Fin, 1, 2) <> '0 ' then
       MsgBox('Se instaló NovaFX, pero algunos plugins fallaron: ' + Copy(Fin, Pos(' ', Fin) + 1, MaxInt) + #13#10#13#10 +
              'Puedes volver a abrir el instalador para reintentarlos. Detalles en C:\ProgramData\NovaFX\instalador.log',
