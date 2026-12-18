@@ -42,6 +42,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: .\tests\check-releases.ps1
 
+      - name: Releases leídas desde las páginas de GitHub (sin API), como en el PC de un usuario
+        shell: powershell
+        env:
+          NOVAFX_SOLO_WEB: '1'
+        run: .\tests\check-releases.ps1
+
   punta-a-punta:
     runs-on: ubuntu-latest
     steps:
